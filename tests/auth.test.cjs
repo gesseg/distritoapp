@@ -1,0 +1,27 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const code=fs.readFileSync(require('path').join(__dirname,'../assets/auth.js'),'utf8');
+let requests=[],store={},replies=[];
+const context={window:{DISTRITO_SUPABASE:{url:'https://sample.supabase.co',publishableKey:'sb_publishable_test'},sessionStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v,removeItem:k=>delete store[k]}},fetch:async(url,options)=>{requests.push({url,options});const r=replies.shift();if(!r)throw Error('Missing reply');return {ok:r.status===200,status:r.status,json:async()=>r.data}},Date,JSON,Error,console};
+vm.createContext(context);vm.runInContext(code,context);
+const a=context.window.DistritoAuth,session={access_token:'jwt',refresh_token:'refresh',expires_in:3600},admin={active:true,role:'admin',name:'Admin',user_id:'uuid'};
+(async()=>{
+assert.equal(a.configured,true);
+replies.push({status:200,data:session},{status:200,data:admin});
+assert.equal((await a.login('admin@example.test','strong-password')).role,'admin');
+assert.equal(requests[0].options.headers.apikey,'sb_publishable_test');
+assert.equal(requests[1].options.headers.Authorization,'Bearer jwt');
+assert(!JSON.stringify(store).includes('strong-password'));
+replies.push({status:200,data:{members:[admin],invites:[]}});
+assert.equal((await a.rpc('team')).members.length,1);
+replies.push({status:200,data:null});await a.logout();assert.equal(a.profile,null);assert.equal(Object.keys(store).length,0);
+replies.push({status:200,data:session},{status:200,data:null});
+await assert.rejects(()=>a.login('blocked@example.test','strong-password'),/sem autorização/);
+assert.equal(a.session,null);
+replies.push({status:200,data:session},{status:200,data:{...admin,role:'barber'}});
+assert.equal((await a.signup('barber@example.test','strong-password','a'.repeat(64))).role,'barber');
+assert.equal(JSON.parse(requests.at(-2).options.body).data.distrito_invite,'a'.repeat(64));
+replies.push({status:403,data:{message:'Acesso administrativo necessário.'}});
+await assert.rejects(()=>a.rpc('team'),/administrativo/);
+const invalid={window:{DISTRITO_SUPABASE:{url:'https://sample.supabase.co',publishableKey:'sb_secret_never'}},Date,JSON,Error};vm.createContext(invalid);vm.runInContext(code,invalid);assert.equal(invalid.window.DistritoAuth.configured,false);
+console.log('PASS: login, authenticated RPC, no stored passwords, logout, blocked profile, invited signup, server denial, secret key rejection (mocked HTTP)');
+})().catch(e=>{console.error(e);process.exitCode=1});
