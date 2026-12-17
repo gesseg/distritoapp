@@ -77,4 +77,13 @@ assert.equal(run('customer(newCustomerId).name'),'Cliente atualizado');
 assert.equal(run('db.customers.length===customerCountBefore'),true);
 run('openCustomer(newCustomerId)');assert.match(elements.modalroot.innerHTML,/Histórico de agendamentos/);
 run('migrateCustomers()');assert.equal(run('db.customers.filter(c=>c.name==="Cliente atualizado").length'),1);
+assert.match(html,/font-family:"Distrito Street"/);
+assert.match(html,/font-family:Montserrat/);
+for(const asset of ['distrito-logo.webp','Distrito-Street-Regular.ttf','Montserrat_400Regular.woff','Montserrat_700Bold.woff']){assert(fs.existsSync(require('path').join(__dirname,'../assets',asset)),asset)}
+assert.match(html,/\.table tbody tr:nth-child\(odd\)/);
+assert.match(html,/\.table tbody tr:nth-child\(even\)/);
+run('location.hash="#dashboard";route()');
+assert.match(elements.app.innerHTML,/assets\/distrito-logo.webp/);
+run('location.hash="#agendar";route()');
+assert.match(elements.app.innerHTML,/assets\/distrito-logo.webp/);
 console.log('PASS: initial rendering, all menu views, dates, KPIs, conflicts, 6h cutoff, cancellation, local KB, conversation count, no double counting plans, public booking & confirmation, recurring plan, reminders and exact cutoff boundary, customers, migration, customer search, duplicate phone protection, new / existing bookings, editing and history');

@@ -21,3 +21,8 @@ Rotas: `#dashboard` gestão, `#agenda` agenda, `#clientes` cadastro de clientes,
 ## Produção (próxima fase)
 GitHub Pages serve só o frontend. Adicionar backend (Cloudflare Workers ou similar), Supabase/Postgres com RLS para usuários e autenticação administrativa, API de disponibilidade transacional com exclusão de intervalos concorrentes, gestão de reservas por tokens de alta entropia validados no servidor, webhook Meta WhatsApp Cloud API com validação de assinatura e deduplicação, templates aprovados para lembretes e confirmações quando necessários, worker agendado no fuso America/Sao_Paulo, consentimento e controles de privacidade/retenção, integração de IA com recuperação contextual e fallback humano.
 Não armazenar chaves ou dados de clientes no repositório público nem no localStorage.
+
+## Identidade visual
+- Logo original Distrito fornecida para o projeto e fonte Distrito Street nos títulos; Montserrat Regular e Bold (SIL OFL 1.1, licença em `assets/Montserrat-OFL.txt`) para textos, controles, tabelas e números.
+- Paleta preto e creme extraída da marca, com cores de status distintas. Tabelas têm cabeçalhos escuros e linhas alternadas em creme e marfim.
+- Arquivos de fontes são hospedados junto ao app, sem depender de CDN. As versões Montserrat são subconjuntos WOFF para português e caracteres latinos.
