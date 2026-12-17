@@ -5,9 +5,10 @@ Protótipo funcional responsivo e estático para a Distrito Barbearia. Não util
 ## Executar
 Abra `index.html` no navegador ou use GitHub Pages (Settings > Pages > Deploy from a branch > main / root). Não há dependências de compilação.
 
-Rotas: `#dashboard` gestão, `#agenda` agenda, `#agendar` jornada do cliente, `#reserva=<id>` gestão demonstrativa da reserva.
+Rotas: `#dashboard` gestão, `#agenda` agenda, `#clientes` cadastro de clientes, `#agendar` jornada do cliente, `#reserva=<id>` gestão demonstrativa da reserva.
 
 ## Regras do MVP
+- Cadastro local de clientes com nome, telefone e nascimento. Busca, edição, histórico de atendimento e vínculo por ID com agendamentos e vendas de planos. Cadastro administrativo exige os três campos; agendamento público aceita nascimento opcional e vincula pelo telefone normalizado sem expor a lista. Telefones duplicados são bloqueados no cadastro manual. Registros antigos são migrados automaticamente (informações ausentes não são inventadas).
 - Agenda para um único barbeiro, horários de 15 minutos, bloqueio de conflitos com base na duração do serviço.
 - Cliente pode reservar, cancelar ou reagendar; alterações pelo cliente exigem antecedência de no mínimo 6 horas. Administrador pode gerenciar pendentes a qualquer tempo.
 - Painel por dia, semana (segunda a domingo), mês ou datas personalizadas. Receita realizada = serviços avulsos concluídos + vendas de planos registradas; não duplica as sessões pré-pagas. Agendamentos excluem o registro histórico de remarcação; o gráfico de status inclui esse registro.
